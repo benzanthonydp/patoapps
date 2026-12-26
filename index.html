@@ -855,8 +855,8 @@ const calmQ=matchMedia("(prefers-reduced-motion: reduce)"),SHOTS=JSON.parse($("#
 const svg=p=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const I={page:'<path d="M4 6h16v9H4zM7 19h10"/>',more:'<path d="M5 12h.01M12 12h.01M19 12h.01"/>',dots3:'<path d="M12 5v.01M12 12v.01M12 19v.01"/>',home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',lock:'<path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>',re:'<path d="M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5"/>',plus:'<path d="M12 8v8M8 12h8M4 4h16v16H4z"/>',l:'<path d="M15 6l-6 6 6 6"/>',share:'<path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/>',down:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',moon:'<path d="M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
 const paint=(r=document)=>$$("img[data-s]",r).forEach(e=>{const s=SHOTS[e.dataset.s+("o" in e.dataset?TALL?"-P":"-L":"")];if(!s)return;const m=+(e.dataset.m??dark());e.src=s[m&&s[1]?1:0]});
-/* on the live site the pictures are files: those of the other look are fetched when the page is quiet, so that the wave never uncovers an empty phone */
-addEventListener("load",()=>setTimeout(()=>{if(!navigator.connection?.saveData)Object.values(SHOTS).forEach(s=>{if(s[1]&&!s[1].startsWith("data:"))new Image().src=s[dark()?0:1]})},1500));
+/* on the live site the pictures are files: those of the other look and of Get the app are fetched when the page is quiet, so that no phone is ever empty */
+addEventListener("load",()=>setTimeout(()=>{if(!navigator.connection?.saveData)Object.values(SHOTS).flat().forEach(u=>{if(!u.startsWith("data:"))new Image().src=u})},1500));
 let islT=0;function island(t,s){const h=$("#isl");h.innerHTML=`<b>${t}</b><small>${s}</small>`;h.classList.add("on");clearTimeout(islT);islT=setTimeout(()=>h.classList.remove("on"),4200)}
 
 /* ---------- light and dark: the app's ocean wave from the button that was tapped ---------- */
